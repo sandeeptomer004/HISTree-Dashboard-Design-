@@ -1,0 +1,687 @@
+<!-- Full-Bleed 1920x1080 Edge-to-Edge Enterprise Shell -->
+<div class="min-h-screen w-full flex flex-col bg-light-surface-container-lowest">
+  <!-- Top Multi-Color Harmony Spectrum Bar -->
+  <div aria-hidden="true" class="grid grid-cols-4 h-1.5 w-full shrink-0">
+    <div class="bg-teal-accent"></div>
+    <div class="bg-emerald-accent"></div>
+    <div class="bg-coral-accent"></div>
+    <div class="bg-indigo-accent"></div>
+  </div>
+
+  <!-- Full-Screen 12-Column Split Grid -->
+  <main class="flex-1 w-full grid grid-cols-1 lg:grid-cols-12">
+    <!-- LEFT SHOWCASE (8 cols): Hospital Showcase and Announcements -->
+    <section
+      aria-label="Hospital Showcase and Announcements"
+      class="lg:col-span-8 relative bg-gradient-to-br from-teal-tint/70 via-light-surface-container-low to-indigo-tint/60 p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-md border-b lg:border-b-0 lg:border-r border-light-outline-variant/60 overflow-hidden"
+    >
+      <!-- Multi-Color Ambient Glows Behind Showcase -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-teal-tint opacity-80 blur-3xl"
+      ></div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute top-1/3 right-12 w-72 h-72 rounded-full bg-coral-tint opacity-70 blur-3xl"
+      ></div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-24 right-0 w-96 h-96 rounded-full bg-indigo-tint opacity-80 blur-3xl"
+      ></div>
+
+      <!-- Top Bar: Partner Hospital Logo + Live Portal Status -->
+      <header class="relative z-10 flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div
+          class="inline-flex items-center gap-gutter-md bg-light-surface-container-lowest px-gutter-md py-2 rounded-xl border border-teal-accent/25 shadow-md shadow-teal-accent/5"
+        >
+          <div class="p-1 rounded-lg bg-gradient-to-tr from-teal-tint via-emerald-tint to-indigo-tint">
+            @if (!partnerLogoBroken()) {
+              <img
+                [src]="partnerLogoUrl"
+                alt="Arogya Multi-Specialty Hospital Logo"
+                referrerpolicy="no-referrer"
+                (error)="partnerLogoBroken.set(true)"
+                class="w-10 h-10 rounded-md object-contain bg-light-surface-container-lowest"
+              />
+            } @else {
+              <div
+                class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center"
+              >
+                <mat-icon fontSet="material-symbols-outlined" class="text-title-lg" aria-hidden="true">
+                  local_hospital
+                </mat-icon>
+              </div>
+            }
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-tight">
+              Arogya Multi-Specialty Hospital
+            </span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">
+              Connected Care Network • New Delhi
+            </span>
+          </div>
+        </div>
+
+        <div
+          class="inline-flex items-center gap-gutter-sm px-4 py-2 rounded-full bg-light-surface-container-lowest border border-emerald-accent/30 shadow-sm"
+        >
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-accent" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-light-secondary">Live Hospital Portal</span>
+        </div>
+      </header>
+
+      <!-- Centerpiece: Auto-Scrolling Hospital Building Banner Ads Carousel -->
+      <section
+        aria-label="Hospital Banner Ads"
+        aria-roledescription="carousel"
+        (mouseenter)="pauseAutoScroll()"
+        (mouseleave)="startAutoScroll()"
+        class="relative z-10 flex flex-col gap-gutter-sm rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-md shadow-xl shadow-light-primary/10"
+      >
+        <!-- Carousel Header -->
+        <div class="flex items-center justify-between gap-gutter-sm px-1">
+          <div class="inline-flex items-center gap-gutter-xs">
+            <span
+              class="w-7 h-7 rounded-md bg-coral-tint text-light-tertiary inline-flex items-center justify-center"
+              aria-hidden="true"
+            >
+              <mat-icon fontSet="material-symbols-outlined" class="text-title-md">campaign</mat-icon>
+            </span>
+            <span class="font-label text-label-lg text-light-on-surface">
+              Hospital Campus &amp; Service Ads
+            </span>
+          </div>
+          <span
+            class="font-label text-label-sm px-3 py-1 rounded-full bg-teal-tint text-teal-accent border border-teal-accent/20"
+          >
+            {{ carouselPaused() ? 'Paused' : 'Auto-scrolling' }}
+          </span>
+        </div>
+
+        <!-- Slides Viewport -->
+        <div aria-live="polite" class="relative overflow-hidden rounded-lg">
+          @let slide = activeSlide();
+          <div
+            role="group"
+            aria-roledescription="slide"
+            [attr.aria-label]="slide.id + 1 + ' of ' + slides.length"
+            class="slide-active relative overflow-hidden rounded-lg bg-light-inverse-surface"
+          >
+            @if (!isSlideBroken(slide.id)) {
+              <img
+                [src]="slide.imageUrl"
+                [alt]="slide.imageAlt"
+                referrerpolicy="no-referrer"
+                (error)="markSlideImageBroken(slide.id)"
+                class="w-full aspect-video object-cover"
+              />
+            } @else {
+              <div
+                class="w-full aspect-video bg-gradient-to-br from-teal-accent via-light-primary to-indigo-accent flex items-center justify-center"
+              >
+                <mat-icon
+                  fontSet="material-symbols-outlined"
+                  class="text-white/30 !text-[96px]"
+                  aria-hidden="true"
+                >
+                  apartment
+                </mat-icon>
+              </div>
+            }
+
+            <!-- Light Scrim -->
+            <div
+              aria-hidden="true"
+              class="absolute inset-0 bg-gradient-to-t from-light-surface-container-lowest/40 via-transparent to-transparent"
+            ></div>
+
+            <!-- Top Floating Ad Badges on Building -->
+            <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div
+                class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full shadow-md"
+                [class]="slide.topLeftBadgeClass"
+              >
+                <span class="w-2 h-2 rounded-full" [class]="slide.topLeftDotClass"></span>
+                <span class="font-label text-label-sm">{{ slide.topLeftBadge }}</span>
+              </div>
+
+              <div
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface shadow-md"
+              >
+                <mat-icon
+                  fontSet="material-symbols-outlined"
+                  class="text-title-md"
+                  [class]="slide.topRightIconClass"
+                  aria-hidden="true"
+                >
+                  {{ slide.topRightIcon }}
+                </mat-icon>
+                <span class="font-label text-label-sm">{{ slide.topRightLabel }}</span>
+              </div>
+            </div>
+
+            <!-- Bottom Creative Ad Banner Overlay -->
+            <div
+              class="md:absolute md:bottom-4 md:inset-x-4 rounded-xl bg-gradient-to-r backdrop-blur-md border border-light-surface-container-lowest p-gutter-lg shadow-2xl flex flex-col md:flex-row md:items-end justify-between gap-gutter-md"
+              [class]="slide.overlayGradientClass"
+            >
+              <div class="flex flex-col gap-gutter-sm flex-1">
+                <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+                  {{ slide.headline }}
+                </h2>
+                <p class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">
+                  {{ slide.description }}
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-sm pt-1">
+                  @for (tag of slide.tags; track tag.label) {
+                    <span
+                      class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/90 border"
+                      [class]="tag.colorClass + ' ' + tag.borderClass"
+                    >
+                      <mat-icon
+                        fontSet="material-symbols-outlined"
+                        class="text-title-md"
+                        aria-hidden="true"
+                      >
+                        {{ tag.icon }}
+                      </mat-icon>
+                      <span class="font-label text-label-md">{{ tag.label }}</span>
+                    </span>
+                  }
+                </div>
+              </div>
+
+              <div
+                class="shrink-0 rounded-lg bg-light-surface-container-lowest/90 border px-gutter-md py-3 flex flex-col items-start md:items-end shadow-sm"
+                [class]="slide.kpiBorderClass"
+              >
+                <span
+                  class="font-headline text-headline-lg tabular-nums"
+                  [class]="slide.kpiValueColorClass"
+                >
+                  {{ slide.kpiValue }}
+                </span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">
+                  {{ slide.kpiLabel }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Controls & Indicators -->
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant/50">
+          <div role="group" aria-label="Slide controls" class="flex items-center gap-gutter-sm">
+            @for (s of slides; track s.id) {
+              <button
+                type="button"
+                (click)="goToSlide(s.id)"
+                [attr.aria-label]="'Slide ' + (s.id + 1)"
+                [attr.aria-current]="activeSlideIndex() === s.id ? 'true' : 'false'"
+                class="h-2.5 rounded-full transition-all duration-slide-transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                [class]="
+                  activeSlideIndex() === s.id
+                    ? 'w-8 ' + s.dotColorClass
+                    : 'w-2.5 bg-light-outline-variant hover:bg-teal-accent'
+                "
+              ></button>
+            }
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button
+              type="button"
+              (click)="prevSlide()"
+              aria-label="Previous slide"
+              class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-teal-tint hover:text-teal-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              <mat-icon fontSet="material-symbols-outlined" class="text-title-md" aria-hidden="true">
+                chevron_left
+              </mat-icon>
+            </button>
+            <button
+              type="button"
+              (click)="nextSlide()"
+              aria-label="Next slide"
+              class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-indigo-tint hover:text-indigo-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              <mat-icon fontSet="material-symbols-outlined" class="text-title-md" aria-hidden="true">
+                chevron_right
+              </mat-icon>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Multi-Color Trust & Capabilities Bar -->
+      <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <div
+          class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded-xl bg-light-surface-container-lowest border border-teal-accent/25 shadow-sm"
+        >
+          <div
+            class="w-10 h-10 rounded-lg bg-teal-accent text-light-on-primary flex items-center justify-center shrink-0"
+          >
+            <mat-icon fontSet="material-symbols-outlined" class="text-title-md" aria-hidden="true">
+              verified_user
+            </mat-icon>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-light-on-surface">HIPAA &amp; NABH Ready</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">
+              Encrypted clinical records
+            </span>
+          </div>
+        </div>
+
+        <div
+          class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded-xl bg-light-surface-container-lowest border border-coral-accent/25 shadow-sm"
+        >
+          <div
+            class="w-10 h-10 rounded-lg bg-light-tertiary text-light-on-tertiary flex items-center justify-center shrink-0"
+          >
+            <mat-icon fontSet="material-symbols-outlined" class="text-title-md" aria-hidden="true">
+              bolt
+            </mat-icon>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-light-on-surface">99.9% Cloud Uptime</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">
+              Always-on ward sync
+            </span>
+          </div>
+        </div>
+
+        <div
+          class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded-xl bg-light-surface-container-lowest border border-indigo-accent/25 shadow-sm"
+        >
+          <div
+            class="w-10 h-10 rounded-lg bg-indigo-accent text-light-on-primary flex items-center justify-center shrink-0"
+          >
+            <mat-icon fontSet="material-symbols-outlined" class="text-title-md" aria-hidden="true">
+              support_agent
+            </mat-icon>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-light-on-surface">24/7 Clinical Support</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">
+              Dedicated Triotree desk
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL (4 cols): Authentication Studio -->
+    <section
+      aria-label="Staff Login"
+      class="lg:col-span-4 relative bg-light-surface p-gutter-md lg:p-gutter-xl flex flex-col justify-between gap-gutter-md overflow-hidden"
+    >
+      <!-- Dot-Matrix & Multi-Color Ambient Backdrop -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-40 dot-matrix-backdrop"></div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full bg-coral-tint opacity-60 blur-3xl"
+      ></div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-emerald-tint opacity-60 blur-3xl"
+      ></div>
+
+      <!-- Top: HISTree Product Brand & Security Badge -->
+      <div class="relative z-10 flex flex-col items-center gap-gutter-sm pt-gutter-xl">
+        <div class="inline-flex flex-col items-center text-center gap-gutter-xs px-gutter-md py-gutter-xs">
+          <app-histree-logo svgClass="h-16 w-auto" />
+          <span class="font-body text-body-md text-light-on-surface-variant">
+            Empowering Healthcare Through Innovation
+          </span>
+        </div>
+
+        <div
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 shadow-sm shrink-0"
+        >
+          <mat-icon
+            fontSet="material-symbols-outlined"
+            class="text-indigo-accent text-title-md"
+            aria-hidden="true"
+          >
+            encrypted
+          </mat-icon>
+          <span class="font-label text-label-sm text-light-on-surface">Enterprise HIS</span>
+        </div>
+      </div>
+
+      <!-- Center: Elevated Creative Login Card -->
+      <div
+        class="relative z-10 w-full max-w-md mx-auto rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 shadow-2xl shadow-light-primary/10 overflow-hidden"
+      >
+        <!-- Multi-Color Prism Top Accent -->
+        <div aria-hidden="true" class="grid grid-cols-4 h-1.5 w-full">
+          <div class="bg-teal-accent"></div>
+          <div class="bg-emerald-accent"></div>
+          <div class="bg-coral-accent"></div>
+          <div class="bg-indigo-accent"></div>
+        </div>
+
+        <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+          <!-- Card Header -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div
+              class="inline-flex items-center self-start gap-1.5 px-2.5 py-1 rounded-full bg-teal-tint text-teal-accent mb-1"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-teal-accent" aria-hidden="true"></span>
+              <span class="font-label text-label-sm">Staff Authentication</span>
+            </div>
+            <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
+              Welcome Back!
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Sign in with your hospital staff credentials to access HISTree.
+            </p>
+          </div>
+
+          <form
+            [formGroup]="loginForm"
+            (ngSubmit)="submitLogin()"
+            class="flex flex-col gap-gutter-md"
+            novalidate
+          >
+            <!-- Username -->
+            <label class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-md text-light-on-surface">Username</span>
+              <div class="relative flex items-center">
+                <mat-icon
+                  fontSet="material-symbols-outlined"
+                  aria-hidden="true"
+                  class="absolute left-3.5 text-teal-accent text-title-md pointer-events-none"
+                >
+                  person
+                </mat-icon>
+                <input
+                  id="login-username"
+                  type="text"
+                  formControlName="username"
+                  placeholder="Enter your staff username"
+                  autocomplete="username"
+                  class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low/50 pl-11 pr-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change"
+                />
+              </div>
+            </label>
+
+            <!-- Password -->
+            <label class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-label text-label-md text-light-on-surface">Password</span>
+              <div class="relative flex items-center">
+                <mat-icon
+                  fontSet="material-symbols-outlined"
+                  aria-hidden="true"
+                  class="absolute left-3.5 text-teal-accent text-title-md pointer-events-none"
+                >
+                  lock
+                </mat-icon>
+                <input
+                  id="login-password"
+                  [type]="showPassword() ? 'text' : 'password'"
+                  formControlName="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low/50 pl-11 pr-11 py-3 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change"
+                />
+                <button
+                  type="button"
+                  (click)="togglePasswordVisibility()"
+                  [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                  class="absolute right-2.5 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-outline hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                >
+                  <mat-icon
+                    fontSet="material-symbols-outlined"
+                    class="text-title-md"
+                    aria-hidden="true"
+                  >
+                    {{ showPassword() ? 'visibility_off' : 'visibility' }}
+                  </mat-icon>
+                </button>
+              </div>
+            </label>
+
+            @if (loginError()) {
+              <div
+                role="alert"
+                class="rounded-md bg-light-error-container border border-light-error/25 px-3 py-2.5 flex items-center justify-between gap-2 text-light-on-error-container"
+              >
+                <span class="font-body text-body-sm">{{ loginError() }}</span>
+                <button
+                  type="button"
+                  (click)="fillDemoCredentials()"
+                  class="shrink-0 font-label text-label-sm text-light-primary underline underline-offset-2 hover:text-teal-accent whitespace-nowrap"
+                >
+                  Use Demo
+                </button>
+              </div>
+            }
+
+            <!-- Recovery & Unlock Links -->
+            <div class="flex items-center justify-between pt-1">
+              <button
+                type="button"
+                (click)="openRecoveryModal('forgot-password')"
+                class="font-label text-label-md text-teal-accent hover:text-light-primary underline-offset-4 hover:underline transition-colors duration-state-change"
+              >
+                Forget Password ?
+              </button>
+              <button
+                type="button"
+                (click)="openRecoveryModal('unlock-login')"
+                class="font-label text-label-md text-indigo-accent hover:text-light-primary underline-offset-4 hover:underline transition-colors duration-state-change"
+              >
+                Unlock Login
+              </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+              <button
+                type="submit"
+                [disabled]="isSubmitting()"
+                class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change shadow-md shadow-light-primary/20 disabled:opacity-60"
+              >
+                <span>LOGIN</span>
+                <mat-icon fontSet="material-symbols-outlined" class="text-title-md" aria-hidden="true">
+                  arrow_forward
+                </mat-icon>
+              </button>
+
+              <div class="flex items-center gap-gutter-md py-1" aria-hidden="true">
+                <div class="h-px flex-1 bg-light-outline-variant/60"></div>
+                <span class="font-label text-label-sm text-light-outline">OR BIOMETRIC</span>
+                <div class="h-px flex-1 bg-light-outline-variant/60"></div>
+              </div>
+
+              <button
+                type="button"
+                (click)="startFaceIdLogin()"
+                class="w-full inline-flex items-center justify-between px-gutter-md py-2.5 rounded-md bg-light-surface-container-low/60 border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-indigo-tint/40 hover:border-indigo-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change"
+              >
+                <span class="inline-flex items-center gap-gutter-sm">
+                  <span
+                    class="w-8 h-8 rounded-md bg-indigo-tint text-indigo-accent inline-flex items-center justify-center"
+                    aria-hidden="true"
+                  >
+                    <mat-icon fontSet="material-symbols-outlined" class="text-title-md">face</mat-icon>
+                  </span>
+                  <span>Login with Face ID</span>
+                </span>
+                <mat-icon
+                  fontSet="material-symbols-outlined"
+                  class="text-light-outline text-title-md"
+                  aria-hidden="true"
+                >
+                  chevron_right
+                </mat-icon>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom: Triotree Technologies Pvt. Ltd. Attribution -->
+      <footer
+        class="relative z-10 pt-gutter-md border-t border-light-outline-variant/60 flex flex-wrap items-center justify-between gap-gutter-sm"
+      >
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1" aria-hidden="true">
+            <span class="w-2 h-2 rounded-full bg-teal-accent"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-accent"></span>
+            <span class="w-2 h-2 rounded-full bg-coral-accent"></span>
+            <span class="w-2 h-2 rounded-full bg-indigo-accent"></span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant">
+            <span>Powered by </span>
+            <span class="font-label text-label-md text-light-on-surface">
+              Triotree Technologies Pvt. Ltd.
+            </span>
+          </p>
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant">HIS-PORTAL-v4.2</span>
+      </footer>
+    </section>
+  </main>
+</div>
+
+<!-- Biometric Face ID Verification Modal -->
+@if (faceIdModalOpen()) {
+  <div
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="faceid-dialog-title"
+    class="fixed inset-0 z-50 bg-light-inverse-surface/50 backdrop-blur-sm flex items-center justify-center p-4"
+  >
+    <div
+      class="w-full max-w-sm rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 shadow-2xl p-gutter-xl flex flex-col items-center text-center gap-gutter-md"
+    >
+      <div
+        class="w-20 h-20 rounded-full flex items-center justify-center border-2 transition-colors duration-state-change"
+        [class]="
+          faceIdStatus() === 'verified'
+            ? 'bg-emerald-tint border-emerald-accent text-light-secondary'
+            : 'bg-indigo-tint border-indigo-accent text-indigo-accent animate-pulse'
+        "
+      >
+        <mat-icon fontSet="material-symbols-outlined" class="!text-[40px]" aria-hidden="true">
+          {{ faceIdStatus() === 'verified' ? 'verified' : 'face' }}
+        </mat-icon>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <h2 id="faceid-dialog-title" class="font-headline text-title-lg text-light-on-surface">
+          {{ faceIdStatus() === 'verified' ? 'Biometric Verified' : 'Scanning Face ID...' }}
+        </h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          {{
+            faceIdStatus() === 'verified'
+              ? 'Welcome back, Sandeep. Opening HISTree Launchpad.'
+              : 'Align with workstation camera to authenticate staff credentials.'
+          }}
+        </p>
+      </div>
+
+      <button
+        type="button"
+        (click)="cancelFaceIdLogin()"
+        class="px-4 py-2 rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change"
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+}
+
+<!-- Password Reset / Unlock Login Modal -->
+@if (recoveryMode()) {
+  <div
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="recovery-dialog-title"
+    class="fixed inset-0 z-50 bg-light-inverse-surface/50 backdrop-blur-sm flex items-center justify-center p-4"
+  >
+    <div
+      class="w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 shadow-2xl overflow-hidden"
+    >
+      <div aria-hidden="true" class="grid grid-cols-4 h-1.5 w-full">
+        <div class="bg-teal-accent"></div>
+        <div class="bg-emerald-accent"></div>
+        <div class="bg-coral-accent"></div>
+        <div class="bg-indigo-accent"></div>
+      </div>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 id="recovery-dialog-title" class="font-headline text-title-lg text-light-on-surface">
+              {{
+                recoveryMode() === 'forgot-password'
+                  ? 'Reset Staff Password'
+                  : 'Unlock Locked Staff Account'
+              }}
+            </h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              {{
+                recoveryMode() === 'forgot-password'
+                  ? 'Enter your hospital Employee ID or staff username to receive a reset token.'
+                  : 'Enter your locked staff username to trigger an IT security unlock.'
+              }}
+            </p>
+          </div>
+          <button
+            type="button"
+            (click)="closeRecoveryModal()"
+            aria-label="Close dialog"
+            class="w-8 h-8 rounded-full inline-flex items-center justify-center text-light-outline hover:bg-light-surface-container hover:text-light-on-surface"
+          >
+            <mat-icon fontSet="material-symbols-outlined" class="text-title-md" aria-hidden="true">
+              close
+            </mat-icon>
+          </button>
+        </div>
+
+        <form [formGroup]="recoveryForm" (ngSubmit)="submitRecovery()" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface">
+              Staff Username or Employee ID
+            </span>
+            <input
+              type="text"
+              formControlName="staffIdentifier"
+              placeholder="e.g. sandeep or HT-4028"
+              class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low/50 px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"
+            />
+          </label>
+
+          @if (recoverySuccess()) {
+            <div
+              class="rounded-md bg-emerald-tint border border-emerald-accent/30 px-3 py-2.5 text-light-secondary font-body text-body-sm"
+            >
+              {{ recoverySuccess() }}
+            </div>
+          }
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button
+              type="button"
+              (click)="closeRecoveryModal()"
+              class="px-4 py-2 rounded-md border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container"
+            >
+              Close
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container"
+            >
+              {{ recoveryMode() === 'forgot-password' ? 'Send Reset Link' : 'Unlock Account' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+}

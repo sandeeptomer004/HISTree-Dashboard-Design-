@@ -1,0 +1,645 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HISTree — Enterprise Hospital Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b680152568557c2d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'indigo-accent': '#4353B3',
+        'indigo-tint': '#EEF0FF',
+        'coral-accent': '#D96B27',
+        'coral-tint': '#FFEDE6',
+        'emerald-accent': '#1B7F5C',
+        'emerald-tint': '#E6F7F0',
+        'teal-accent': '#0F5C6E',
+        'teal-tint': '#E3F4F8',
+        'light-primary': '#004352',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F5C6E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006C4C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99F5CA',
+        'light-on-secondary-container': '#003826',
+        'light-tertiary': '#9E4300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCB',
+        'light-on-tertiary-container': '#341100',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F8F9FB',
+        'light-on-background': '#191C1D',
+        'light-surface': '#F8F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F5',
+        'light-surface-container': '#ECEEEF',
+        'light-surface-container-high': '#E7E8EA',
+        'light-surface-container-highest': '#E1E3E4',
+        'light-on-surface': '#191C1D',
+        'light-surface-variant': '#DBE4E8',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#70787C',
+        'light-outline-variant': '#BFC8CC',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#EFF1F2',
+        'light-inverse-primary': '#90D0E5',
+        'dark-primary': '#90D0E5',
+        'dark-on-primary': '#003642',
+        'dark-primary-container': '#0F5C6E',
+        'dark-on-primary-container': '#DBF5FF',
+        'dark-secondary': '#7DD8AF',
+        'dark-on-secondary': '#003826',
+        'dark-secondary-container': '#005138',
+        'dark-on-secondary-container': '#BDFFDE',
+        'dark-tertiary': '#FFB690',
+        'dark-on-tertiary': '#552100',
+        'dark-tertiary-container': '#783100',
+        'dark-on-tertiary-container': '#FFDBCB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E3E4',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1D',
+        'dark-surface-container': '#1D2021',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323536',
+        'dark-on-surface': '#E1E3E4',
+        'dark-surface-variant': '#40484B',
+        'dark-on-surface-variant': '#BFC8CC',
+        'dark-outline': '#899296',
+        'dark-outline-variant': '#40484B',
+        'dark-inverse-surface': '#E1E3E4',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#206679',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Poppins"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'slide-transition': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'slide-transition': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'slide-transition': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .slide-active {
+      animation: fadeSlideIn 400ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased selection:bg-teal-tint selection:text-light-primary m-0 p-0">
+
+  <!-- Full-Bleed 1920x1080 Edge-to-Edge Enterprise Shell (No Outer Blank Space) -->
+  <div class="min-h-screen w-full flex flex-col bg-light-surface-container-lowest">
+
+    <!-- Top Multi-Color Harmony Spectrum Bar (Edge-to-Edge) -->
+    <div aria-hidden="true" class="grid grid-cols-4 h-1.5 w-full shrink-0">
+      <div class="bg-teal-accent"></div>
+      <div class="bg-emerald-accent"></div>
+      <div class="bg-coral-accent"></div>
+      <div class="bg-indigo-accent"></div>
+    </div>
+
+    <!-- Full-Screen 12-Column Split Grid -->
+    <main class="flex-1 w-full grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- LEFT SHOWCASE (8 cols on 1920px = 1280px): Creative Multi-Color Hospital Building Ads -->
+      <section aria-label="Hospital Showcase and Announcements" class="lg:col-span-8 relative bg-gradient-to-br from-teal-tint/70 via-light-surface-container-low to-indigo-tint/60 p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-md border-b lg:border-b-0 lg:border-r border-light-outline-variant/60 overflow-hidden">
+
+        <!-- Multi-Color Ambient Glows Behind Showcase -->
+        <div aria-hidden="true" class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-teal-tint opacity-80 blur-3xl"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute top-1/3 right-12 w-72 h-72 rounded-full bg-coral-tint opacity-70 blur-3xl"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 right-0 w-96 h-96 rounded-full bg-indigo-tint opacity-80 blur-3xl"></div>
+
+        <!-- Top Bar: Partner Hospital Logo + Live Portal Status -->
+        <header class="relative z-10 flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-md bg-light-surface-container-lowest px-gutter-md py-2 rounded-xl border border-teal-accent/25 shadow-md shadow-teal-accent/5">
+            <div class="p-1 rounded-lg bg-gradient-to-tr from-teal-tint via-emerald-tint to-indigo-tint">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCB2Qet-KE4IY767G1Frpiewx00HTjvOagHK7S0Nj7G4MSeWHsYvUo95pPKtemdE5mRtEsXE-c1diGySBOmvhKdbmA_74U6NcVbWtHdcHziPilqZiuJsCnsY5jh8BLt5j-vNEtjDxqnBlp7SXwHRolQ7dPMXTDdrNjuDvKmovsJrBtJ8stamysxvphwm2YIszyL2Zvt2n3QemlZ7lxS9o256pmE2QMNurt_EddjhBAEvOBxfjY9EFDe3IVbyCbiog" alt="Arogya Multi-Specialty Hospital Logo" class="w-10 h-10 rounded-md object-contain bg-light-surface-container-lowest" data-stitch-original-src="ecc9e8423f67301a===../../images/partner_hospital_logo.jpg">
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight">Arogya Multi-Specialty Hospital</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Connected Care Network • New Delhi</span>
+            </div>
+          </div>
+
+          <div class="inline-flex items-center gap-gutter-sm px-4 py-2 rounded-full bg-light-surface-container-lowest border border-emerald-accent/30 shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-accent"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Live Hospital Portal</span>
+          </div>
+        </header>
+
+        <!-- Centerpiece: Auto-Scrolling Hospital Building Banner Ads Carousel -->
+        <section id="hospital-banner-carousel" aria-label="Hospital Banner Ads" aria-roledescription="carousel" data-component-id="carousel-default" data-component-type="carousel" data-component-variant="default" class="relative z-10 flex flex-col gap-gutter-sm rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-md shadow-xl shadow-light-primary/10">
+          <!-- Carousel Header -->
+          <div class="flex items-center justify-between gap-gutter-sm px-1">
+            <div class="inline-flex items-center gap-gutter-xs">
+              <span class="w-7 h-7 rounded-md bg-coral-tint text-light-tertiary inline-flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-md">campaign</span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Hospital Campus &amp; Service Ads</span>
+            </div>
+            <span id="carousel-status-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-3 py-1 rounded-full bg-teal-tint text-teal-accent border border-teal-accent/20">Auto-scrolling</span>
+          </div>
+
+          <!-- Slides Viewport: Creative Ad Overlays on Hospital Building Photography -->
+          <div aria-live="polite" class="relative overflow-hidden rounded-lg">
+            <!-- Slide 1 -->
+            <div role="group" aria-roledescription="slide" aria-label="1 of 3" data-slide-index="0" class="carousel-slide slide-active relative overflow-hidden rounded-lg bg-light-inverse-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPnJMG-713FzFuNKZMW-duTJsMaJbayRvMI02bGenhcwl8JavSBDDuNsUK4BgDBKTBPcG5lK_Fo1t9oAGP2DCheKfpCwR2rfUxDk753iM4Av6VdIbomuhhSipcH4hBvUuxJsbv5Z-DKm3jK_aVeYbAUc7YgjznHzeqddmbSjnej9NP3eOfsvYa9rC_Jra_Pys4kF0ZGRC_BUAW9nCp3sBZco4eiqHJ9WH1u81F-Id-tsEsY50ipRy5JqgDtHZY2M4" alt="Arogya Multi-Specialty Hospital main glass building exterior in morning light" class="w-full aspect-video object-cover" data-stitch-original-src="a3b98fc893f5e76b===../../images/hospital_building_ad_1.jpg">
+              <!-- Light Scrim for Bright Airy Building Presentation -->
+              <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-light-surface-container-lowest/40 via-transparent to-transparent"></div>
+
+              <!-- Top Floating Ad Badges on Building -->
+              <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary shadow-md">
+                  <span class="w-2 h-2 rounded-full bg-light-secondary-container"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Enterprise HIS Campus</span>
+                </div>
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface shadow-md">
+                  <span class="material-symbols-outlined text-emerald-accent text-title-md" aria-hidden="true">apartment</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">500+ Beds • NABH Accredited</span>
+                </div>
+              </div>
+
+              <!-- Bottom Creative Ad Banner Overlay on Building -->
+              <div class="absolute bottom-4 inset-x-4 rounded-xl bg-gradient-to-r from-teal-tint/95 via-emerald-tint/95 to-indigo-tint/95 backdrop-blur-md border border-light-surface-container-lowest p-gutter-lg shadow-2xl flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm flex-1">
+                  <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">An Enterprise Hospital Information System</h2>
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">Transforming healthcare workflow across every department through effortless, efficient, and quality-driven product innovation.</p>
+                  <div class="flex flex-wrap items-center gap-gutter-sm pt-1">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/90 text-teal-accent border border-teal-accent/20">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">medical_services</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">OPD &amp; IPD</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/90 text-light-secondary border border-emerald-accent/20">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">medication</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Smart Pharmacy</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/90 text-light-tertiary border border-coral-accent/20">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">biotech</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Lab &amp; Radiology</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="shrink-0 rounded-lg bg-light-surface-container-lowest/90 border border-teal-accent/25 px-gutter-md py-3 flex flex-col items-start md:items-end shadow-sm">
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-teal-accent tabular-nums">98.4%</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Patient Satisfaction</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div role="group" aria-roledescription="slide" aria-label="2 of 3" data-slide-index="1" hidden class="carousel-slide relative overflow-hidden rounded-lg bg-light-inverse-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6BklqrHg9Q3wYLzGTPMfVGn2G1VapdCEV3ZSYPYSh6pIWq4VV-L-dONGsmoPQIQhZaO2Pb_DTwR8AS_EpusQumJ6Js1ml7sXMxDgdwSVsI7RWLic67GqsUODdeRTtqxrShRFjDQi8NcXS1m9lsolOCENy196dnvufnZCZuTv3LoARDfC5zPyrcDlRA0OLoV7iK-kkxdgtaOLjyRLUIzWqZ00tF44wxmrv51XzHCkS_4msLwwg_pmabSWEBb0R8YQ" alt="Hospital cardiac and emergency care building exterior illuminated at dusk" class="w-full aspect-video object-cover" data-stitch-original-src="10c2e1ecd0d374a1===../../images/hospital_building_ad_2.jpg">
+              <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-light-surface-container-lowest/40 via-transparent to-transparent"></div>
+
+              <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-light-tertiary text-light-on-tertiary shadow-md">
+                  <span class="w-2 h-2 rounded-full bg-coral-tint"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">24/7 Cardiac &amp; Emergency</span>
+                </div>
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface shadow-md">
+                  <span class="material-symbols-outlined text-coral-accent text-title-md" aria-hidden="true">emergency</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Rapid Trauma &amp; Cath Lab</span>
+                </div>
+              </div>
+
+              <div class="absolute bottom-4 inset-x-4 rounded-xl bg-gradient-to-r from-coral-tint/95 via-light-surface-container-lowest/95 to-indigo-tint/95 backdrop-blur-md border border-light-surface-container-lowest p-gutter-lg shadow-2xl flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm flex-1">
+                  <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">Advanced Cardiac &amp; Critical Care Wing</h2>
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">Real-time ICU bed availability, rapid emergency triage, and unified critical diagnostics across every floor.</p>
+                  <div class="flex flex-wrap items-center gap-gutter-sm pt-1">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/90 text-light-tertiary border border-coral-accent/20">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitor_heart</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">ICU Telemetry</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/90 text-teal-accent border border-teal-accent/20">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">24x7 Ambulance</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/90 text-indigo-accent border border-indigo-accent/20">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_clock</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">OT Scheduling</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="shrink-0 rounded-lg bg-light-surface-container-lowest/90 border border-coral-accent/25 px-gutter-md py-3 flex flex-col items-start md:items-end shadow-sm">
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-tertiary tabular-nums">&lt; 4 min</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Emergency Triage</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div role="group" aria-roledescription="slide" aria-label="3 of 3" data-slide-index="2" hidden class="carousel-slide relative overflow-hidden rounded-lg bg-light-inverse-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZGXH_vQHRwyYgks2rnFd02hvTijtkJ3TY2r89Z4-93nZwuc8TgnmyvPIbyZ1igsyQkQYXulGbGC_VrRkI7rEjNbvutACI8yS4AMt8tC1i7AhuPcHvnGG-wBMsa5_BL8IeN4hedKwILJqw78_wo8Y58guLO_ogAz6FsA8-lHfZjWrKbQcpkjuo2j-TY6SS_Nv4OOx5HfCIsq7CJltRJYRlbgrTsjsshhyUEPTyH9NoI1-8pjvh1PXE3JPz3jmaPUk" alt="Sunlit hospital outpatient and wellness pavilion surrounded by greenery" class="w-full aspect-video object-cover" data-stitch-original-src="2fabf98c0aa3910a===../../images/hospital_building_ad_3.jpg">
+              <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-light-surface-container-lowest/40 via-transparent to-transparent"></div>
+
+              <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-indigo-accent text-light-on-primary shadow-md">
+                  <span class="w-2 h-2 rounded-full bg-indigo-tint"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">OPD &amp; Family Wellness</span>
+                </div>
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface shadow-md">
+                  <span class="material-symbols-outlined text-indigo-accent text-title-md" aria-hidden="true">qr_code_scanner</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">100% Paperless Check-In</span>
+                </div>
+              </div>
+
+              <div class="absolute bottom-4 inset-x-4 rounded-xl bg-gradient-to-r from-indigo-tint/95 via-teal-tint/95 to-emerald-tint/95 backdrop-blur-md border border-light-surface-container-lowest p-gutter-lg shadow-2xl flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm flex-1">
+                  <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">Seamless Outpatient &amp; Wellness Pavilion</h2>
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-2xl text-pretty">Instant digital check-in, e-prescriptions, and connected follow-up scheduling for every family.</p>
+                  <div class="flex flex-wrap items-center gap-gutter-sm pt-1">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/90 text-indigo-accent border border-indigo-accent/20">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">tv</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Queue Display</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/90 text-light-secondary border border-emerald-accent/20">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">prescriptions</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">E-Prescriptions</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/90 text-teal-accent border border-teal-accent/20">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">patient_list</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Patient Portal</span>
+                    </span>
+                  </div>
+                </div>
+                <div class="shrink-0 rounded-lg bg-light-surface-container-lowest/90 border border-indigo-accent/25 px-gutter-md py-3 flex flex-col items-start md:items-end shadow-sm">
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-indigo-accent tabular-nums">100%</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Paperless OPD</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carousel Controls & Multi-Color Indicators -->
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant/50">
+            <div role="group" aria-label="Slide controls" class="flex items-center gap-gutter-sm">
+              <button type="button" data-slide-target="0" aria-label="Slide 1" aria-current="true" class="carousel-dot w-8 h-2.5 rounded-full bg-teal-accent transition-all duration-slide-transition"></button>
+              <button type="button" data-slide-target="1" aria-label="Slide 2" aria-current="false" class="carousel-dot w-2.5 h-2.5 rounded-full bg-light-outline-variant hover:bg-coral-accent transition-all duration-slide-transition"></button>
+              <button type="button" data-slide-target="2" aria-label="Slide 3" aria-current="false" class="carousel-dot w-2.5 h-2.5 rounded-full bg-light-outline-variant hover:bg-indigo-accent transition-all duration-slide-transition"></button>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <button id="carousel-prev" type="button" aria-label="Previous slide" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-teal-tint hover:text-teal-accent transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              </button>
+              <button id="carousel-next" type="button" aria-label="Next slide" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-indigo-tint hover:text-indigo-accent transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Multi-Color Trust & Capabilities Bar -->
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded-xl bg-light-surface-container-lowest border border-teal-accent/25 shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-teal-accent text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">HIPAA &amp; NABH Ready</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Encrypted clinical records</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded-xl bg-light-surface-container-lowest border border-coral-accent/25 shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-light-tertiary text-light-on-tertiary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">99.9% Cloud Uptime</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Always-on ward sync</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded-xl bg-light-surface-container-lowest border border-indigo-accent/25 shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-indigo-accent text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">24/7 Clinical Support</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dedicated Triotree desk</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL (4 cols on 1920px = 640px): Creative Layered Authentication Studio -->
+      <section aria-label="Staff Login" class="lg:col-span-4 relative bg-light-surface p-gutter-md lg:p-gutter-xl flex flex-col justify-between gap-gutter-md overflow-hidden">
+
+        <!-- Creative Subtle Dot-Matrix & Multi-Color Ambient Backdrop -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-40" style="background-image: radial-gradient(#BFC8CC 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full bg-coral-tint opacity-60 blur-3xl"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-emerald-tint opacity-60 blur-3xl"></div>
+
+        <!-- Top: HISTree Product Brand & Security Badge -->
+        <div class="relative z-10 flex flex-col items-center gap-gutter-sm pt-gutter-xl">
+          <div class="inline-flex flex-col items-center text-center gap-gutter-xs px-gutter-md py-gutter-xs">
+            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzMwIiBoZWlnaHQ9Ijg3IiB2aWV3Qm94PSIwIDAgMzMwIDg3IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMjUuNTcyMiA3MS4zNDYzTDk0Ljg5NTcgNzAuOTk4MUMxMDEuNTY5IDcwLjM3MDIgMTAxLjY2MyA2MS4xMTc1IDk0LjE3MDggNjAuNDc1NUM4Ni41MDA0IDU5LjgxODIgNzkuMDM0NiA2Mi4wNTU4IDcxLjI0NzMgNTkuODczNUM1Mi43NjMyIDU0LjY5NDkgNTMuODM5NiAyMy4wMzA2IDc2Ljc3MTYgMjEuMzg1N0M4My40ODkyIDIwLjkwNCA5NC40NTUyIDIwLjQwMDMgMTAwLjk5IDIxLjA4MjZDMTA4LjIzOSAyMS44Mzk0IDExNC42MzYgMjguMDIyNiAxMTQuMjQ3IDM1LjUxNjlDMTExLjkgMzUuNTk4NSAxMDkuNTIxIDM1LjQwNjQgMTA3LjE3MiAzNS41MDAzQzk4LjM3MiAzNS44NTExIDg3LjI5MzMgMzQuOTYzNCA3OC45OTU1IDM1LjkxNTdDNzIuOTYxOSAzNi42MDgyIDcyLjE5NTggNDMuMzM4NiA3Ny4yMjMxIDQ1LjkzNDlDODYuMzI1MyA0Ni44NjM5IDk3LjU4MjEgNDQuMDM0MSAxMDUuODk4IDQ4LjM4NjNDMTE4LjYwNiA1NS4wMzg0IDExOC4wODcgNzcuMzM1MiAxMDUuMjEyIDgzLjQ4NjVDOTkuODE2MiA4Ni4wNjQ2IDkwLjUwNDggODUuNzA3NSA4NC40MDI4IDg1Ljg0MUM2NC44MTM3IDg2LjI2ODIgNDUuMTYyMSA4NS40ODUxIDI1LjU3MjIgODUuODIzNVY3MS4zNDYzWiIgZmlsbD0iIzIwNkU1OSIvPgo8cGF0aCBkPSJNNTQuMTYyOSA2Ni4yODFIMzguOTYxNkwzOC44NzE5IDYxLjczODhMMzguMzY4MSA2MS4yNjQ4TDE1Ljc5ODQgNjEuNTcyMkwxNi4xNjQgODYuMTg3M0M4LjM4OTUgODYuOTgzNiAxLjUxNjI5IDgwLjk1MzggMC42MDA1MzcgNzMuMzM0OUMxLjI4MTE4IDYxLjE5OTMgLTAuNjI1OTg3IDQ4LjQ1NTggMC4yMjEzMTMgMzYuNDAzNkMwLjc5OTkyNyAyOC4xMyA2Ljg3NjQzIDIxLjU2NzkgMTUuNDQgMjIuMTIxOUwxNi4xNTY0IDQ2Ljk0NjZDMTYuNDE3IDQ3LjE2MzggMTYuNjEyNSA0Ni43MzY2IDE2LjcwMzEgNDYuNzM2NkgzOC41OTk4VjQwLjY4MTdINTMuOTAyMyIgZmlsbD0iIzNGOTk4NiIvPgo8cGF0aCBkPSJNNTMuOTAyNCAzNC4yMjkxVjM3LjA2MzFIMzguNlYyMS43NjRINTMuODAxM0w1My45MDI0IDM0LjIyOTFaIiBmaWxsPSIjRkE5QjYzIi8+CjxwYXRoIGQ9Ik0xNjUuMDg5IDIxLjM4MjZWMjYuNzY1N0gxNDcuMDgzVjg2LjI1ODdIMTQwLjU4N1YyNi43NjU3SDEyMi40ODhWMjEuMzgyNkgxNjUuMDg5WiIgZmlsbD0iIzFBMTgxOCIvPgo8cGF0aCBkPSJNMTg4LjQzMSAzNy4yNTM1QzE5MS4zNjggMzUuNTIxOSAxOTQuOTc0IDM0LjY1NDcgMTk5LjI0MyAzNC42NTQ3VjQxLjQzMDFIMTk3LjQ4QzE5Mi43NzcgNDEuNDMwMSAxODkuMDAyIDQyLjY5ODcgMTg2LjE1NyA0NS4yMzU1QzE4My4zMDkgNDcuNzczMiAxODEuODg3IDUyLjAxMDUgMTgxLjg4NyA1Ny45NTFWODYuMjU4OEgxNzUuMzlWMzUuNTgzMkgxODEuODg3VjQ0LjU4NTlDMTgzLjMwOSA0MS40MzAxIDE4NS40OTEgMzguOTg2NCAxODguNDMxIDM3LjI1MzVaIiBmaWxsPSIjMUExODE4Ii8+CjxwYXRoIGQ9Ik0yNTQuNjUyIDYzLjQyNTdIMjEyLjYwOEMyMTIuNzk0IDY3LjI2MjYgMjEzLjcyMiA3MC41NDE2IDIxNS4zOTMgNzMuMjYzOEMyMTcuMDYzIDc1Ljk4NjggMjE5LjI1OSA3OC4wNDM2IDIyMS45ODIgNzkuNDM1NUMyMjQuNzA0IDgwLjgyODMgMjI3LjY3NCA4MS41MjM4IDIzMC44OTIgODEuNTIzOEMyMzUuMSA4MS41MjM4IDIzOC42NDIgODAuNTAzIDI0MS41MTkgNzguNDYxMUMyNDQuMzk3IDc2LjQxOTIgMjQ2LjI5OSA3My42NjY4IDI0Ny4yMjcgNzAuMjAwN0gyNTQuMDk2QzI1Mi44NTcgNzUuMTUxOCAyNTAuMjEyIDc5LjE4ODkgMjQ2LjE2IDgyLjMxMjlDMjQyLjEwNyA4NS40MzgxIDIzNy4wMTggODcgMjMwLjg5MiA4N0MyMjYuMTI3IDg3IDIyMS44NTcgODUuOTMyNSAyMTguMDg0IDgzLjc5NzlDMjE0LjMwOSA4MS42NjMzIDIxMS4zNTYgNzguNjMyNCAyMDkuMjIgNzQuNzAyQzIwNy4wODYgNzAuNzczMyAyMDYuMDE4IDY2LjE3OTMgMjA2LjAxOCA2MC45MTk1QzIwNi4wMTggNTUuNjYwOSAyMDcuMDcgNTEuMDUxMiAyMDkuMTc0IDQ3LjA5MDZDMjExLjI3NyA0My4xMzEzIDIxNC4yMTYgNDAuMDk4NyAyMTcuOTkyIDM3Ljk5NDdDMjIxLjc2NSAzNS44OTIgMjI2LjA2NiAzNC44Mzk0IDIzMC44OTIgMzQuODM5NEMyMzUuNzE5IDM0LjgzOTQgMjM5Ljk0MSAzNS44OTIgMjQzLjU2MSAzNy45OTQ3QzI0Ny4xODEgNDAuMDk4NyAyNDkuOTY1IDQyLjkyOTcgMjUxLjkxNSA0Ni40ODczQzI1My44NjMgNTAuMDQ2MSAyNTQuODM4IDUzLjk5MDYgMjU0LjgzOCA1OC4zMjA2QzI1NC44MzggNjAuNTQ4MyAyNTQuNzc2IDYyLjI1MSAyNTQuNjUyIDYzLjQyNTdaTTI0NS45NzUgNDguNDgyNUMyNDQuMzk3IDQ1LjgyMjggMjQyLjI0NiA0My44MTE1IDIzOS41MjQgNDIuNDQ5OEMyMzYuOCA0MS4wODkzIDIzMy44MyA0MC40MDc4IDIzMC42MTQgNDAuNDA3OEMyMjUuNzg4IDQwLjQwNzggMjIxLjY3MiA0MS45NTUzIDIxOC4yNyA0NS4wNDg2QzIxNC44NjYgNDguMTQzNiAyMTIuOTggNTIuNTA1NiAyMTIuNjA4IDU4LjEzNTNIMjQ4LjI0OUMyNDguMzA5IDU0LjM2MTcgMjQ3LjU1MiA1MS4xNDM4IDI0NS45NzUgNDguNDgyNVoiIGZpbGw9IiMxQTE4MTgiLz4KPHBhdGggZD0iTTMxMi4zODEgNjMuNDI1N0gyNzAuMzM3QzI3MC41MjMgNjcuMjYyNiAyNzEuNDUxIDcwLjU0MTYgMjczLjEyMSA3My4yNjM4QzI3NC43OTIgNzUuOTg2OCAyNzYuOTg3IDc4LjA0MzYgMjc5LjcxMSA3OS40MzU1QzI4Mi40MzMgODAuODI4MyAyODUuNDAzIDgxLjUyMzggMjg4LjYyMSA4MS41MjM4QzI5Mi44MjggODEuNTIzOCAyOTYuMzcxIDgwLjUwMyAyOTkuMjQ4IDc4LjQ2MTFDMzAyLjEyNiA3Ni40MTkyIDMwNC4wMjggNzMuNjY2OCAzMDQuOTU3IDcwLjIwMDdIMzExLjgyNEMzMTAuNTg2IDc1LjE1MTggMzA3Ljk0MSA3OS4xODg5IDMwMy44OSA4Mi4zMTI5QzI5OS44MzYgODUuNDM4MSAyOTQuNzQ3IDg3IDI4OC42MjEgODdDMjgzLjg1NiA4NyAyNzkuNTg2IDg1LjkzMjUgMjc1LjgxMiA4My43OTc5QzI3Mi4wMzkgODEuNjYzMyAyNjkuMDg1IDc4LjYzMjQgMjY2Ljk0OSA3NC43MDJDMjY0LjgxNSA3MC43NzMzIDI2My43NDcgNjYuMTc5MyAyNjMuNzQ3IDYwLjkxOTVDMjYzLjc0NyA1NS42NjA5IDI2NC43OTkgNTEuMDUxMiAyNjYuOTAzIDQ3LjA5MDZDMjY5LjAwNiA0My4xMzEzIDI3MS45NDUgNDAuMDk4NyAyNzUuNzIxIDM3Ljk5NDdDMjc5LjQ5NCAzNS44OTIgMjgzLjc5NSAzNC44Mzk0IDI4OC42MjEgMzQuODM5NEMyOTMuNDQ4IDM0LjgzOTQgMjk3LjY3IDM1Ljg5MiAzMDEuMjkgMzcuOTk0N0MzMDQuOTA5IDQwLjA5ODcgMzA3LjY5NCA0Mi45Mjk3IDMwOS42NDMgNDYuNDg3M0MzMTEuNTkzIDUwLjA0NjEgMzEyLjU2NyA1My45OTA2IDMxMi41NjcgNTguMzIwNkMzMTIuNTY3IDYwLjU0ODMgMzEyLjUwNSA2Mi4yNTEgMzEyLjM4MSA2My40MjU3Wk0zMDMuNzA0IDQ4LjQ4MjVDMzAyLjEyNiA0NS44MjI4IDI5OS45NzUgNDMuODExNSAyOTcuMjUzIDQyLjQ0OThDMjk0LjUzIDQxLjA4OTMgMjkxLjU1OSA0MC40MDc4IDI4OC4zNDMgNDAuNDA3OEMyODMuNTE2IDQwLjQwNzggMjc5LjQwMSA0MS45NTUzIDI3NS45OTkgNDUuMDQ4NkMyNzIuNTk1IDQ4LjE0MzYgMjcwLjcwOSA1Mi41MDU2IDI3MC4zMzcgNTguMTM1M0gzMDUuOTc4QzMwNi4wMzggNTQuMzYxNyAzMDUuMjgxIDUxLjE0MzggMzAzLjcwNCA0OC40ODI1WiIgZmlsbD0iIzFBMTgxOCIvPgo8cGF0aCBkPSJNMzI2LjI0NyAwLjIzMzgyNkwzMjcuMTgxIDUuNzkyMDlDMzI4LjA2NCAxNS4yNDMzIDMyNS4xMDUgMjQuNDEwNiAzMTcuOTQyIDMwLjcxMkwzMTQuMzEzIDMzLjU3NjZDMzE0LjIxMiAzMy42MDQyIDMxMy42ODYgMzMuOTgxNyAzMTMuNzMgMzMuNjM4N0MzMTQuMDM2IDMxLjI1ODcgMzE2LjE1NiAyNi40Mzc3IDMxNy4yMTcgMjQuMTM4MUMzMTcuOTAxIDIyLjY1NjkgMzE4Ljk4NyAyMS4wMDQ4IDMxOS41NjIgMTkuNTgwNkMzMTkuNjMxIDE5LjQxMSAzMTkuNzM1IDE5LjI3MzYgMzE5LjY5NCAxOS4wNzA0QzMxOS40NzQgMTkuMDE5NCAzMTkuNDE3IDE5LjE5NSAzMTkuMjg1IDE5LjMwMzRDMzE2LjM5NSAyMS42NzQ0IDMxMi43MjYgMjcuODQzNiAzMTEuMzAxIDMxLjMyNUMzMTEuMTk4IDMxLjU3NjcgMzEwLjg1OSAzMi44MTY0IDMxMC44MDIgMzIuODc1MUMzMTAuNjI2IDMzLjA1NzEgMzEwLjU5OCAzMi44MTIyIDMxMC41NDEgMzIuNzI0MkMzMDkuNDk5IDMxLjEyMzUgMzA4LjE0OSAyNi42NTAyIDMwNy45OTcgMjQuNzQxOEMzMDcuNDYgMTcuOTU0NCAzMTAuOTY3IDE0LjUzOTMgMzE2LjAzMSAxMC45MDE4QzMxOS44OTQgOC4xMjY5NSAzMjUuODI3IDUuNDA3NzYgMzI2LjAxNCAwQzMyNi4xNSAwLjAwMDg1MDI3NyAzMjYuMTg4IDAuMTQ0NTQ3IDMyNi4yNDcgMC4yMzM4MjZaIiBmaWxsPSIjM0Y5OTg2Ii8+CjxwYXRoIGQ9Ik0zMTQuMzEzIDMzLjU3NzZMMzE3Ljk0MiAzMC43MTNDMzI1LjEwNCAyNC40MTEyIDMyOC4wNjQgMTUuMjQ0NCAzMjcuMTgxIDUuNzkzMTJMMzI2LjI0NiAwLjIzNDg2M0MzMjYuNTU3IDAuNzA2MzQyIDMyNi44ODQgMS41NjA4NyAzMjcuMTIgMi4xMTAxNUMzMzMuMDM1IDE1Ljg4NzIgMzI5Ljc5MyAyOS40MDk2IDMxNC4zMTMgMzMuNTc3NloiIGZpbGw9IiMyMDZFNTkiLz4KPHBhdGggZD0iTTI5NS40NzcgMTguMDE3OUMzMDAuNTk5IDE5LjEwMzMgMzA2LjcgMjEuMjcyOCAzMDcuMjc5IDI3LjMzMzJDMzA3LjM3NCAyOC4zMjg4IDMwNy4zMzYgMzAuNzk5MyAzMDcuMDAzIDMxLjcwODNDMzA2LjkwMSAzMS45ODYzIDMwNi44NzYgMzEuODA0MyAzMDYuNzk1IDMxLjY3OThDMzA2LjA1MyAzMC41NDI5IDMwNC4yNjcgMjguMzI4OCAzMDMuMjA0IDI3LjU0NzRDMzAzLjA0NCAyNy40Mjk3IDMwMi45NjggMjcuMzI3MiAzMDIuNzMxIDI3LjM3NzhMMzA0LjU0NyAzMC40MTY3QzMwNC44NTQgMzEuMTQxNSAzMDUuMzQ1IDMxLjczMTIgMzA1LjQyMiAzMi41MjQ5QzMwNS4wNTQgMzIuNDI1NSAzMDQuNjU2IDMyLjIzMTYgMzA0LjMzIDMyLjAzNjlDMzAwLjMzMiAyOS42NDU5IDI5Ny4wMDMgMjMuMTM1MyAyOTUuNTYyIDE4LjgxMTdDMjk1LjUgMTguNjI1OSAyOTUuMzAxIDE4LjE3MTkgMjk1LjQ3NyAxOC4wMTc5WiIgZmlsbD0iIzNGOTk4NiIvPgo8cGF0aCBkPSJNMjk1LjQ3NyAxOC4wMTYzQzI5NS4zMDEgMTguMTcwMiAyOTUuNSAxOC42MjQzIDI5NS41NjIgMTguODEwMUMyOTcuMDAzIDIzLjEzMzcgMzAwLjMzMiAyOS42NDQzIDMwNC4zMyAzMi4wMzUzQzMwNC42NTYgMzIuMjMgMzA1LjA1NCAzMi40MjM4IDMwNS40MjEgMzIuNTIzM0MzMDUuNDIzIDMyLjU0MzMgMzA1LjczOCAzMi42MjYyIDMwNS4zNjUgMzIuNjQxNUMzMDQuNDcgMzIuNjc3MiAzMDMuMjE2IDMyLjMzNDEgMzAyLjM4MiAzMS45OTQ5QzI5Ny4yNTcgMjkuOTEyMSAyOTUuMzg3IDIyLjkzMzkgMjk1LjI0NCAxNy44OTk4QzI5NS4zOTcgMTcuODQ2NyAyOTUuNDY0IDE4LjAxMzggMjk1LjQ3NyAxOC4wMTYzWiIgZmlsbD0iIzIwNkU1OSIvPgo8cGF0aCBkPSJNMzA0LjUyNiAxOS4zODIxQzMwMy4wOTMgMTcuOTQ5OCAzMDUuMzg0IDE1LjgzNiAzMDYuNzExIDE3LjI1NTJDMzA4LjA1NyAxOC42OTM4IDMwNS45MDEgMjAuNzU3NCAzMDQuNTI2IDE5LjM4MjFaIiBmaWxsPSIjRkE5QjYzIi8+CjxwYXRoIGQ9Ik0zMDEuNTMzIDE0LjY0NjFDMzAyLjk1OCAxNC4zNzg3IDMwMy4zMzQgMTYuNTM1OCAzMDIuMDYzIDE2LjgyMjhDMzAwLjQ4MyAxNy4xNzkgMzAwLjA1NiAxNC45MjMzIDMwMS41MzMgMTQuNjQ2MVoiIGZpbGw9IiNGQTlCNjMiLz4KPHBhdGggZD0iTTMwNy41NjkgMTMuNzYyOUMzMDYuNjcgMTIuODY1OCAzMDcuOTk2IDExLjQ3MzkgMzA4Ljk0MSAxMi4zMzI3QzMwOS44NzggMTMuMTg1MSAzMDguNTM0IDE0LjcyNTQgMzA3LjU2OSAxMy43NjI5WiIgZmlsbD0iI0ZBOUI2MyIvPgo8L3N2Zz4K" alt="HISTree Logo" class="h-16 w-auto object-contain" data-stitch-original-src="919d380fd8334d38===../../uploads/histree-logo-dd8ad6.svg">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Empowering Healthcare Through Innovation</span>
+          </div>
+
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/70 shadow-sm shrink-0">
+            <span class="material-symbols-outlined text-indigo-accent text-title-md" aria-hidden="true">encrypted</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Enterprise HIS</span>
+          </div>
+        </div>
+
+        <!-- Center: Elevated Creative Login Card -->
+        <div class="relative z-10 w-full max-w-md mx-auto rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 shadow-2xl shadow-light-primary/10 overflow-hidden">
+          <!-- Multi-Color Prism Top Accent -->
+          <div aria-hidden="true" class="grid grid-cols-4 h-1.5 w-full">
+            <div class="bg-teal-accent"></div>
+            <div class="bg-emerald-accent"></div>
+            <div class="bg-coral-accent"></div>
+            <div class="bg-indigo-accent"></div>
+          </div>
+
+          <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <!-- Card Header -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="inline-flex items-center self-start gap-1.5 px-2.5 py-1 rounded-full bg-teal-tint text-teal-accent mb-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-accent"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Staff Authentication</span>
+              </div>
+              <!-- COMPONENT: typography-display -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">Welcome Back!</h1>
+              <!-- COMPONENT: typography-body -->
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sign in with your hospital staff credentials to access HISTree.</p>
+            </div>
+
+            <form id="histree-login-form" class="flex flex-col gap-gutter-md" onsubmit="return false;">
+              <!-- COMPONENT: input-field-icon (Username) -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Username</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-teal-accent text-title-md pointer-events-none">person</span>
+                  <input id="login-username" type="text" placeholder="Enter your staff username" autocomplete="username" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low/50 pl-11 pr-gutter-md py-3 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 transition-colors duration-state-change">
+                </div>
+              </label>
+
+              <!-- COMPONENT: input-field-icon (Password) -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-teal-accent text-title-md pointer-events-none">lock</span>
+                  <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low/50 pl-11 pr-11 py-3 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 transition-colors duration-state-change">
+                  <button id="toggle-password-btn" type="button" aria-label="Show password" class="absolute right-2.5 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-outline hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                    <span id="toggle-password-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </label>
+
+              <!-- Recovery & Unlock Links -->
+              <div class="flex items-center justify-between pt-1">
+                <a href="#forget-password" class="font-label text-label-md text-teal-accent hover:text-light-primary underline-offset-4 hover:underline transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Forget Password ?</span>
+                </a>
+                <a href="#unlock-login" class="font-label text-label-md text-indigo-accent hover:text-light-primary underline-offset-4 hover:underline transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Unlock Login</span>
+                </a>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shadow-md shadow-light-primary/20">
+                  <span data-design-text-token="label-lg">LOGIN</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+
+                <div class="flex items-center gap-gutter-md py-1" aria-hidden="true">
+                  <div class="h-px flex-1 bg-light-outline-variant/60"></div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline">OR BIOMETRIC</span>
+                  <div class="h-px flex-1 bg-light-outline-variant/60"></div>
+                </div>
+
+                <!-- COMPONENT: button-with-icon -->
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-between px-gutter-md py-2.5 rounded-md bg-light-surface-container-low/60 border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-indigo-tint/40 hover:border-indigo-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                  <span class="inline-flex items-center gap-gutter-sm">
+                    <span class="w-8 h-8 rounded-md bg-indigo-tint text-indigo-accent inline-flex items-center justify-center" aria-hidden="true">
+                      <span class="material-symbols-outlined text-title-md">face</span>
+                    </span>
+                    <span data-design-text-token="label-lg">Login with Face ID</span>
+                  </span>
+                  <span class="material-symbols-outlined text-light-outline text-title-md" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Bottom: Triotree Technologies Pvt. Ltd. Attribution -->
+        <footer class="relative z-10 pt-gutter-md border-t border-light-outline-variant/60 flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1" aria-hidden="true">
+              <span class="w-2 h-2 rounded-full bg-teal-accent"></span>
+              <span class="w-2 h-2 rounded-full bg-emerald-accent"></span>
+              <span class="w-2 h-2 rounded-full bg-coral-accent"></span>
+              <span class="w-2 h-2 rounded-full bg-indigo-accent"></span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              <span data-design-text-token="body-sm">Powered by </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Triotree Technologies Pvt. Ltd.</span>
+            </p>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">HIS-PORTAL-v4.2</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Interactive Auto-Scrolling Carousel & Password Toggle -->
+  <script>
+    (function () {
+      var carousel = document.getElementById('hospital-banner-carousel');
+      if (carousel) {
+        var slides = carousel.querySelectorAll('.carousel-slide');
+        var dots = carousel.querySelectorAll('.carousel-dot');
+        var prevBtn = document.getElementById('carousel-prev');
+        var nextBtn = document.getElementById('carousel-next');
+        var statusBadge = document.getElementById('carousel-status-badge');
+        var currentIndex = 0;
+        var autoPlayTimer = null;
+        var dotColors = ['bg-teal-accent', 'bg-coral-accent', 'bg-indigo-accent'];
+
+        function showSlide(index) {
+          var total = slides.length;
+          currentIndex = (index + total) % total;
+
+          slides.forEach(function (slide, idx) {
+            if (idx === currentIndex) {
+              slide.removeAttribute('hidden');
+              slide.classList.add('slide-active');
+            } else {
+              slide.setAttribute('hidden', '');
+              slide.classList.remove('slide-active');
+            }
+          });
+
+          dots.forEach(function (dot, idx) {
+            dot.classList.remove('w-8', 'w-2.5', 'bg-teal-accent', 'bg-coral-accent', 'bg-indigo-accent', 'bg-light-outline-variant');
+            if (idx === currentIndex) {
+              dot.setAttribute('aria-current', 'true');
+              dot.classList.add('w-8', dotColors[idx] || 'bg-light-primary');
+            } else {
+              dot.setAttribute('aria-current', 'false');
+              dot.classList.add('w-2.5', 'bg-light-outline-variant');
+            }
+          });
+        }
+
+        function startAutoScroll() {
+          stopAutoScroll();
+          if (statusBadge) statusBadge.textContent = 'Auto-scrolling';
+          autoPlayTimer = setInterval(function () {
+            showSlide(currentIndex + 1);
+          }, 4500);
+        }
+
+        function stopAutoScroll() {
+          if (autoPlayTimer) {
+            clearInterval(autoPlayTimer);
+            autoPlayTimer = null;
+          }
+        }
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function () {
+            showSlide(currentIndex - 1);
+            startAutoScroll();
+          });
+        }
+
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            showSlide(currentIndex + 1);
+            startAutoScroll();
+          });
+        }
+
+        dots.forEach(function (dot) {
+          dot.addEventListener('click', function () {
+            var target = parseInt(dot.getAttribute('data-slide-target'), 10);
+            if (!isNaN(target)) {
+              showSlide(target);
+              startAutoScroll();
+            }
+          });
+        });
+
+        carousel.addEventListener('mouseenter', function () {
+          stopAutoScroll();
+          if (statusBadge) statusBadge.textContent = 'Paused';
+        });
+
+        carousel.addEventListener('mouseleave', function () {
+          startAutoScroll();
+        });
+
+        startAutoScroll();
+      }
+
+      var toggleBtn = document.getElementById('toggle-password-btn');
+      var passwordInput = document.getElementById('login-password');
+      var toggleIcon = document.getElementById('toggle-password-icon');
+      if (toggleBtn && passwordInput && toggleIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isPassword = passwordInput.getAttribute('type') === 'password';
+          passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+          toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

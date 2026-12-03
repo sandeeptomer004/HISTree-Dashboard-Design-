@@ -1,0 +1,6 @@
+{
+  "name": "HISTree — Enterprise Hospital Information System",
+  "description": "Enterprise Hospital Information System staff login and 41-module clinical, diagnostic, pharmacy, billing, and administrative launchpad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

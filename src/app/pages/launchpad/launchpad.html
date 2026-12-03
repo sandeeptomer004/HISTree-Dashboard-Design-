@@ -1,0 +1,466 @@
+<!-- Full-Bleed 1920x1080 Modern Enterprise Launchpad -->
+<div class="min-h-screen w-full flex flex-col bg-light-surface relative overflow-x-hidden">
+  <!-- Top Multi-Color Harmony Spectrum Bar -->
+  <div aria-hidden="true" class="grid grid-cols-4 h-1.5 w-full shrink-0 relative z-20">
+    <div class="bg-teal-accent"></div>
+    <div class="bg-emerald-accent"></div>
+    <div class="bg-coral-accent"></div>
+    <div class="bg-indigo-accent"></div>
+  </div>
+
+  <!-- Top App Bar -->
+  <header
+    class="relative z-20 w-full bg-light-surface-container-lowest/95 backdrop-blur-md border-b border-light-outline-variant/60 px-gutter-lg py-2.5 flex items-center justify-between gap-gutter-md"
+  >
+    <!-- Left: Official HISTree Logo + Sidebar Toggle -->
+    <div class="flex items-center gap-gutter-md">
+      <button
+        type="button"
+        (click)="goToSection('dashboard'); resetFilters()"
+        aria-label="HISTree Home"
+        class="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md"
+      >
+        <app-histree-logo svgClass="h-10 w-auto" />
+      </button>
+
+      <button
+        type="button"
+        (click)="portalState.toggleSidebar()"
+        aria-label="Toggle navigation sidebar"
+        [attr.aria-expanded]="portalState.sidebarOpen()"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-teal-accent/25 bg-teal-tint/60 text-teal-accent hover:bg-teal-tint transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+      >
+        <mat-icon fontSet="material-symbols-outlined" class="text-title-md" aria-hidden="true">
+          {{ portalState.sidebarOpen() ? 'menu_open' : 'menu' }}
+        </mat-icon>
+      </button>
+    </div>
+
+    <!-- Right: Live Module Search + Facility Switcher + Fullscreen + User Profile -->
+    <div class="flex items-center gap-gutter-sm">
+      <div class="relative hidden sm:flex items-center w-64 lg:w-72">
+        <mat-icon
+          fontSet="material-symbols-outlined"
+          aria-hidden="true"
+          class="absolute left-3.5 text-teal-accent text-title-md pointer-events-none"
+        >
+          search
+        </mat-icon>
+        <input
+          type="search"
+          [formControl]="searchControl"
+          placeholder="Search 41 modules..."
+          aria-label="Search modules"
+          class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low/70 pl-10 pr-4 py-2 font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change"
+        />
+      </div>
+
+      <label
+        for="facility-select"
+        class="hidden xl:flex items-center gap-2 pl-2.5 pr-1 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant/60"
+      >
+        @if (!partnerLogoBroken()) {
+          <img
+            [src]="partnerLogoUrl"
+            alt="Hospital Logo"
+            referrerpolicy="no-referrer"
+            (error)="partnerLogoBroken.set(true)"
+            class="w-7 h-7 rounded-full object-contain bg-light-surface-container-lowest"
+          />
+        } @else {
+          <span
+            class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center"
+          >
+            <mat-icon fontSet="material-symbols-outlined" class="text-body-md" aria-hidden="true">
+              local_hospital
+            </mat-icon>
+          </span>
+        }
+        <select
+          id="facility-select"
+          [formControl]="facilityControl"
+          class="border-0 bg-transparent py-1 pl-1 pr-7 font-label text-label-md text-light-on-surface focus:ring-0 focus:outline-none"
+        >
+          @for (facility of facilities; track facility.id) {
+            <option [value]="facility.id">{{ facility.name }}</option>
+          }
+        </select>
+      </label>
+
+      <button
+        type="button"
+        (click)="toggleFullscreen()"
+        aria-label="Toggle fullscreen"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface-variant hover:bg-indigo-tint hover:text-indigo-accent hover:border-indigo-accent/30 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+      >
+        <mat-icon fontSet="material-symbols-outlined" class="text-title-md" aria-hidden="true">
+          {{ isFullscreen() ? 'fullscreen_exit' : 'fullscreen' }}
+        </mat-icon>
+      </button>
+
+      <button
+        type="button"
+        (click)="goToSection('settings')"
+        aria-label="Open staff account settings"
+        class="inline-flex items-center gap-gutter-xs pl-1.5 pr-3.5 py-1 rounded-full bg-gradient-to-r from-teal-tint/70 to-indigo-tint/70 border border-teal-accent/25 hover:border-teal-accent/50 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+      >
+        <span
+          class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center font-label text-label-md shadow-sm"
+        >
+          {{ portalState.userInitial() }}
+        </span>
+        <span class="hidden md:inline font-label text-label-md text-light-on-surface whitespace-nowrap">
+          {{ portalState.staffProfile().displayName }}
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Body Shell -->
+  <div class="flex-1 w-full flex relative">
+    <!-- Multi-Color Pastel Ambient Glows -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-20 left-56 w-96 h-96 rounded-full bg-teal-tint opacity-65 blur-3xl"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute top-1/3 right-10 w-80 h-80 rounded-full bg-coral-tint opacity-55 blur-3xl"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute bottom-0 left-1/3 w-96 h-96 rounded-full bg-indigo-tint opacity-60 blur-3xl"
+    ></div>
+
+    <!-- Slim Left Navigation Rail -->
+    @if (portalState.sidebarOpen()) {
+      <aside
+        aria-label="Portal Navigation"
+        class="relative z-10 w-60 shrink-0 bg-light-surface-container-lowest/90 backdrop-blur-sm border-r border-light-outline-variant/60 p-gutter-md flex flex-col justify-between gap-gutter-md"
+      >
+        <div class="flex flex-col gap-gutter-lg">
+          <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+            <button
+              type="button"
+              (click)="goToSection('dashboard')"
+              [attr.aria-current]="activeSection() === 'dashboard' ? 'page' : null"
+              class="w-full flex items-center gap-gutter-sm px-gutter-md py-3 rounded-lg transition-colors duration-state-change text-left whitespace-nowrap"
+              [class]="
+                activeSection() === 'dashboard'
+                  ? 'bg-light-primary text-light-on-primary shadow-md shadow-light-primary/20'
+                  : 'text-light-on-surface-variant hover:bg-teal-tint/60 hover:text-teal-accent'
+              "
+            >
+              <mat-icon
+                fontSet="material-symbols-outlined"
+                class="text-title-md"
+                [class.material-symbols-filled]="activeSection() === 'dashboard'"
+                aria-hidden="true"
+              >
+                dashboard
+              </mat-icon>
+              <span class="font-label text-label-lg">My Dashboard</span>
+            </button>
+
+            <button
+              type="button"
+              (click)="goToSection('settings')"
+              [attr.aria-current]="activeSection() === 'settings' ? 'page' : null"
+              class="w-full flex items-center gap-gutter-sm px-gutter-md py-3 rounded-lg transition-colors duration-state-change text-left whitespace-nowrap"
+              [class]="
+                activeSection() === 'settings'
+                  ? 'bg-light-primary text-light-on-primary shadow-md shadow-light-primary/20'
+                  : 'text-light-on-surface-variant hover:bg-indigo-tint/70 hover:text-indigo-accent'
+              "
+            >
+              <mat-icon fontSet="material-symbols-outlined" class="text-title-md" aria-hidden="true">
+                manage_accounts
+              </mat-icon>
+              <span class="font-label text-label-lg">Account Setting</span>
+            </button>
+
+            <button
+              type="button"
+              (click)="refreshCache()"
+              class="w-full flex items-center gap-gutter-sm px-gutter-md py-3 rounded-lg text-light-on-surface-variant hover:bg-emerald-tint/70 hover:text-light-secondary transition-colors duration-state-change text-left whitespace-nowrap"
+            >
+              <mat-icon fontSet="material-symbols-outlined" class="text-title-md" aria-hidden="true">
+                cached
+              </mat-icon>
+              <span class="font-label text-label-lg">Refresh Cache</span>
+            </button>
+          </nav>
+
+          <!-- Quick Tip Card -->
+          <div
+            class="rounded-xl bg-gradient-to-br from-teal-tint/70 via-emerald-tint/50 to-indigo-tint/60 border border-teal-accent/20 p-gutter-md flex flex-col gap-gutter-xs"
+          >
+            <span class="font-label text-label-sm text-teal-accent">Quick Tip</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Filter modules by clinical, lab, pharmacy, billing, or admin category.
+            </p>
+          </div>
+
+          @if (cacheToast()) {
+            <div
+              role="status"
+              class="rounded-lg bg-emerald-tint border border-emerald-accent/30 px-3 py-2 text-light-secondary font-body text-body-sm"
+            >
+              {{ cacheToast() }}
+            </div>
+          }
+        </div>
+
+        <!-- Sidebar Bottom: Single Logout Option -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant/50">
+          <button
+            type="button"
+            (click)="signOut()"
+            class="w-full flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg text-light-on-surface-variant hover:bg-coral-tint/70 hover:text-light-tertiary transition-colors duration-state-change text-left whitespace-nowrap"
+          >
+            <mat-icon fontSet="material-symbols-outlined" class="text-title-md" aria-hidden="true">
+              logout
+            </mat-icon>
+            <span class="font-label text-label-lg">Sign Out</span>
+          </button>
+        </div>
+      </aside>
+    }
+
+    <!-- Main Modern Launchpad Workspace -->
+    <main
+      class="relative z-10 flex-1 min-w-0 p-gutter-md lg:px-gutter-lg lg:py-gutter-md flex flex-col justify-between gap-gutter-sm"
+    >
+      <div class="flex-1 flex flex-col gap-gutter-sm">
+        <!-- Multi-Color Pastel Welcome Banner -->
+        <section
+          aria-label="Welcome Banner"
+          class="rounded-xl bg-gradient-to-r from-teal-tint/90 via-light-surface-container-lowest to-indigo-tint/85 border border-light-outline-variant/60 px-gutter-lg py-3.5 shadow-lg shadow-light-primary/5 flex flex-wrap items-center justify-between gap-gutter-md"
+        >
+          <div class="flex items-center gap-gutter-md">
+            <div
+              class="p-1 rounded-xl bg-gradient-to-tr from-teal-tint via-emerald-tint to-indigo-tint border border-teal-accent/25 shadow-sm shrink-0"
+            >
+              @if (!partnerLogoBroken()) {
+                <img
+                  [src]="partnerLogoUrl"
+                  alt="Arogya Multi-Specialty Hospital Brand Logo"
+                  referrerpolicy="no-referrer"
+                  (error)="partnerLogoBroken.set(true)"
+                  class="w-12 h-12 rounded-lg object-contain bg-light-surface-container-lowest"
+                />
+              } @else {
+                <div
+                  class="w-12 h-12 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center"
+                >
+                  <mat-icon fontSet="material-symbols-outlined" class="text-headline-md" aria-hidden="true">
+                    local_hospital
+                  </mat-icon>
+                </div>
+              }
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h1 class="font-headline text-headline-md text-light-on-surface">
+                  Hi, {{ portalState.staffProfile().displayName }}
+                </h1>
+                <span
+                  class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-light-surface-container-lowest/90 border border-emerald-accent/30 text-light-secondary"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-accent" aria-hidden="true"></span>
+                  <span class="font-label text-label-sm">Live Shift</span>
+                </span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant tabular-nums">
+                {{ portalState.selectedFacility().name }} • {{ shiftTimestamp() }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Summary Stat Pills -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div
+              class="px-4 py-2 rounded-lg bg-light-surface-container-lowest/90 border border-teal-accent/20 shadow-sm flex items-center gap-2"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-accent" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-light-on-surface tabular-nums">
+                41 Modules
+              </span>
+            </div>
+            <div
+              class="px-4 py-2 rounded-lg bg-light-surface-container-lowest/90 border border-indigo-accent/20 shadow-sm flex items-center gap-2"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-accent" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-light-on-surface tabular-nums">
+                5 Categories
+              </span>
+            </div>
+          </div>
+        </section>
+
+        @if (activeSection() === 'dashboard') {
+          <!-- Category Filter Bar + Launchpad Grid Container -->
+          <section
+            aria-label="Hospital Modules Launchpad"
+            class="flex-1 flex flex-col gap-gutter-sm rounded-xl bg-light-surface-container border border-light-outline-variant/60 p-gutter-md lg:px-gutter-lg shadow-xl shadow-light-primary/5"
+          >
+            <!-- Mobile Search Bar -->
+            <div class="relative flex sm:hidden items-center w-full">
+              <mat-icon
+                fontSet="material-symbols-outlined"
+                aria-hidden="true"
+                class="absolute left-3.5 text-teal-accent text-title-md pointer-events-none"
+              >
+                search
+              </mat-icon>
+              <input
+                type="search"
+                [formControl]="searchControl"
+                placeholder="Search 41 modules..."
+                aria-label="Search modules on mobile"
+                class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-4 py-2 font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:outline-none"
+              />
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div
+              class="flex flex-wrap items-center justify-between gap-gutter-sm pb-3 border-b border-light-outline-variant/50"
+            >
+              <div
+                role="tablist"
+                aria-label="Filter modules by category"
+                class="flex flex-wrap items-center gap-2"
+              >
+                @for (cat of categories; track cat.id) {
+                  @let selected = portalState.activeCategory() === cat.id;
+                  <button
+                    type="button"
+                    role="tab"
+                    [attr.aria-selected]="selected ? 'true' : 'false'"
+                    (click)="selectCategory(cat.id)"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-colors duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                    [class]="
+                      cat.pillClasses +
+                      (selected ? ' ring-2 ring-light-primary shadow-md' : '')
+                    "
+                  >
+                    @if (cat.id !== 'all') {
+                      <span
+                        class="w-2 h-2 rounded-full"
+                        [class]="cat.dotColorClass"
+                        aria-hidden="true"
+                      ></span>
+                    }
+                    <span class="font-label text-label-md">{{ cat.label }}</span>
+                    <span
+                      class="font-label text-label-sm tabular-nums"
+                      [class]="
+                        cat.id === 'all'
+                          ? 'px-2 py-0.5 rounded-full bg-light-surface-container-lowest/20'
+                          : ''
+                      "
+                    >
+                      {{ cat.count }}
+                    </span>
+                  </button>
+                }
+              </div>
+
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                Showing {{ portalState.filteredModules().length }}
+                {{ portalState.filteredModules().length === 1 ? 'module' : 'modules' }}
+              </span>
+            </div>
+
+            <!-- Empty Search State or 10-Column Module Grid -->
+            @if (portalState.filteredModules().length === 0) {
+              <div class="py-12 flex flex-col items-center justify-center text-center gap-gutter-sm">
+                <span
+                  class="w-12 h-12 rounded-full bg-teal-tint text-teal-accent inline-flex items-center justify-center"
+                >
+                  <mat-icon
+                    fontSet="material-symbols-outlined"
+                    class="text-headline-md"
+                    aria-hidden="true"
+                  >
+                    search_off
+                  </mat-icon>
+                </span>
+                <p class="font-title text-title-md text-light-on-surface">
+                  No matching module found
+                </p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  Try clearing your search or switching to All Modules.
+                </p>
+                <button
+                  type="button"
+                  (click)="resetFilters()"
+                  class="mt-1 px-4 py-2 rounded-lg bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors"
+                >
+                  Show All 41 Modules
+                </button>
+              </div>
+            } @else {
+              <div
+                class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-10 gap-3"
+              >
+                @for (mod of portalState.filteredModules(); track mod.id) {
+                  <button
+                    type="button"
+                    (click)="openModule(mod.id)"
+                    [attr.aria-label]="'Open ' + mod.name + ' module'"
+                    class="module-card group flex flex-col items-center justify-between text-center gap-2.5 py-4 px-3 rounded-2xl bg-light-surface-container-lowest shadow-md shadow-light-primary/5 hover:shadow-xl min-h-[144px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                    [class]="mod.hoverShadow"
+                  >
+                    <div
+                      class="w-16 h-16 rounded-2xl bg-gradient-to-br flex items-center justify-center shrink-0 module-icon-tile"
+                      [class]="mod.tileGradient"
+                    >
+                      <app-module-icon [moduleId]="mod.id" />
+                    </div>
+                    <span class="font-label text-label-md text-light-on-surface leading-tight">
+                      {{ mod.name }}
+                    </span>
+                  </button>
+                }
+              </div>
+            }
+          </section>
+        } @else {
+          <app-account-settings (backToDashboard)="goToSection('dashboard')" />
+        }
+      </div>
+
+      <!-- Bottom Attribution Footer -->
+      <footer class="flex flex-wrap items-center justify-between gap-gutter-sm px-2 pt-1">
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1" aria-hidden="true">
+            <span class="w-2 h-2 rounded-full bg-teal-accent"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-accent"></span>
+            <span class="w-2 h-2 rounded-full bg-coral-accent"></span>
+            <span class="w-2 h-2 rounded-full bg-indigo-accent"></span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant">
+            <span>Powered by </span>
+            <span class="font-label text-label-md text-light-on-surface">
+              Triotree Technologies Pvt. Ltd.
+            </span>
+          </p>
+        </div>
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-sm"
+        >
+          <span class="font-label text-label-sm text-light-on-surface-variant">
+            Software Version:
+          </span>
+          <span class="font-mono text-mono-sm text-teal-accent">v4.2.0 (HIS-PORTAL-v4.2)</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- Interactive Module Workspace Modal -->
+@if (selectedModule(); as activeMod) {
+  <app-module-workspace [module]="activeMod" (closed)="closeModule()" />
+}
